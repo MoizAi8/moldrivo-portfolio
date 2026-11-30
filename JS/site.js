@@ -316,6 +316,7 @@
     const image = modal.querySelector("#pm-image");
     const tech = modal.querySelector("#pm-tech");
     const visit = modal.querySelector("#pm-visit");
+    const visitLabel = modal.querySelector("#pm-visit-label");
     projectCards.forEach((card) => {
       card.querySelector(".project-open").addEventListener("click", () => {
         const source = card.querySelector(".project-source");
@@ -326,14 +327,23 @@
         tech.replaceChildren(...Array.from(card.querySelectorAll(".project-tags span"), (tag) => tag.cloneNode(true)));
         tech.hidden = !tech.childElementCount;
         visit.hidden = !source;
-        if (source) visit.href = source.href;
-        else visit.removeAttribute("href");
+        if (source) {
+          visit.href = source.href;
+          visitLabel.textContent = source.textContent;
+        } else {
+          visit.removeAttribute("href");
+        }
         modal.showModal();
         modal.querySelector(".modal-panel").scrollTop = 0;
       });
     });
     modalBackdrop.addEventListener("click", () => modal.close());
     closeModalButton.addEventListener("click", () => modal.close());
+
+    const linkedProject = document.getElementById(location.hash.slice(1));
+    if (linkedProject?.querySelector("[data-live-project]")) {
+      linkedProject.querySelector(".project-open").click();
+    }
   }
 
   /* ------------------------------------------------------------
