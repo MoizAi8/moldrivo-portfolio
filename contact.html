@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Moldrivo | Start Your Project</title>
+
+  <meta name="description" content="Get in touch with Moldrivo. Book a free consultation, chat on WhatsApp, email us or use the contact form — we reply within 24 hours.">
+  <meta name="keywords" content="contact Moldrivo, book a meeting, web agency contact, free consultation">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://moldrivo.com/contact.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moldrivo">
+  <meta property="og:title" content="Contact — Moldrivo">
+  <meta property="og:description" content="Book a free consultation and start your next digital project.">
+  <meta property="og:url" content="https://moldrivo.com/contact.html">
+  <meta property="og:image" content="Assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="Assets/favicon.png">
+  <link rel="apple-touch-icon" href="Assets/favicon.png">
+
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+  <!-- Film grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-logo"><img src="Assets/moldrivo-logo.jpg" alt="Moldrivo"><div class="preloader-ring"></div></div>
+    <div class="preloader-count">000</div>
+  </div>
+  <div class="page-transition" id="page-transition" aria-hidden="true"></div>
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div><header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="Assets/moldrivo-logo.jpg" alt="">
+        <span>Moldrivo<small>Software Agency</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="portfolio.html" class="nav-link">Portfolio</a>
+        <a href="team.html" class="nav-link">Team</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+         <button class="icon-btn" id="theme-toggle-site" aria-label="Theme" aria-expanded="false" aria-controls="theme-options">
+           <svg data-theme-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+           <svg data-theme-icon-light style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+         </button>
+         <div class="theme-dropdown" id="theme-options">
+           <button class="theme-option" data-theme-val="dark">🌙 Dark</button>
+           <button class="theme-option" data-theme-val="light">☀️ Light</button>
+           <button class="theme-option" data-theme-val="system">⚙️ System</button>
+         </div>
+         <a href="contact.html" class="btn btn-primary btn-sm">Get Started</a>
+        <button class="icon-btn menu-toggle" id="menu-toggle" aria-controls="mobile-menu" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="team.html">Team</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <div class="menu-foot">
+      <a href="contact.html" class="btn btn-primary">Get Started</a>
+      <a href="contact.html#contact-form" class="btn btn-ghost">Request a Consultation</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-hero" id="contact-top">
+      <div class="hero-bg">
+        <div class="hero-grid"></div>
+        <div class="hero-blob b1"></div>
+        <div class="hero-blob b2"></div>
+      </div>
+      <div class="container" style="position:relative; z-index:2;">
+        <span class="eyebrow" data-reveal>Get in touch</span>
+        <h1 data-reveal data-reveal-delay="1">Let's build something <span class="type-emphasis grad-text">remarkable</span></h1>
+        <p data-reveal data-reveal-delay="2">Tell us about your project — we reply within 24 hours. Prefer a call? Book a free consultation with our team.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container contact-grid">
+        <!-- Form -->
+        <div class="glass-card form-card" data-reveal>
+          <h2 class="form-heading">Start your project</h2>
+          <p class="form-intro">Fill this out and our team — or our AI agent — will get back to you fast.</p>
+          <form id="contact-form">
+            <div class="form-row">
+              <div class="field">
+                <label for="f-name">Full name *</label>
+                <input id="f-name" name="name" type="text" placeholder="Jane Cooper" required>
+              </div>
+              <div class="field">
+                <label for="f-email">Email *</label>
+                <input id="f-email" name="email" type="email" placeholder="jane@company.com" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="f-company">Company</label>
+                <input id="f-company" name="company" type="text" placeholder="Company Inc.">
+              </div>
+              <div class="field">
+                <label for="f-budget">Budget</label>
+                <select id="f-budget" name="budget">
+                  <option value="" disabled selected>Select a range</option>
+                  <option>$500 – $1,500</option>
+                  <option>$1,500 – $5,000</option>
+                  <option>$5,000 – $15,000</option>
+                  <option>$15,000 – $50,000</option>
+                  <option>$50,000+</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-service">Service needed *</label>
+              <select id="f-service" name="service" required>
+                <option value="" disabled selected>Choose a service</option>
+                <option>AI Agent Development</option>
+                <option>Website Development</option>
+                <option>Web Application</option>
+                <option>Mobile App</option>
+                <option>UI / UX Design</option>
+                <option>Brand Identity / Logo</option>
+                <option>Landing Page</option>
+                <option>Dashboard</option>
+                <option>SEO / Maintenance</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-message">Project details *</label>
+              <textarea id="f-message" name="message" placeholder="Tell us about your goals, timeline and any existing materials..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block magnetic">Send Message <span class="btn-arrow">→</span></button>
+            <p class="form-note">By submitting, you agree to be contacted about your inquiry. No spam, ever.</p>
+            <div class="form-success" id="form-success" role="status">✓ Thanks! Your message has been sent. We'll reply within 24 hours.</div>
+          </form>
+        </div>
+
+        <!-- Contact info -->
+        <div class="contact-info">
+          <a class="glass-card contact-tile" href="mailto:moldrivo123@gmail.com" data-reveal>
+            <span class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg></span>
+            <div><b>Email us</b><p>moldrivo123@gmail.com</p></div>
+          </a>
+          <a class="glass-card contact-tile" href="tel:+923249230352" data-reveal data-reveal-delay="1">
+            <span class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+            <div><b>Call us</b><p>+923249230352</p></div>
+          </a>
+          <a class="glass-card contact-tile" href="https://wa.me/923249230352" target="_blank" rel="noopener" data-reveal data-reveal-delay="2">
+            <span class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+            <div><b>WhatsApp</b><p>+923249230352</p></div>
+          </a>
+          <div class="glass-card contact-tile" data-reveal data-reveal-delay="3">
+            <span class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+            <div><b>Business hours</b><p>Mon – Fri · 9:00 – 18:00 GMT+5</p></div>
+          </div>
+          <div class="glass-card contact-tile" data-reveal data-reveal-delay="4">
+            <span class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><b>Location</b><p>Karachi, Pakistan · Working worldwide</p></div>
+          </div>
+          <a href="contact.html#contact-form" class="btn btn-accent btn-lg magnetic" data-reveal data-reveal-delay="4">
+            Request a Consultation <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="container">
+        <div class="map-frame" data-reveal>
+          <div class="map-location"><h2>Karachi, Pakistan</h2><p>Working worldwide</p><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Karachi%2C%20Pakistan" target="_blank" rel="noopener">Open in Google Maps <span class="btn-arrow" aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" style="background:var(--bg-2); border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow" data-reveal>FAQ</span>
+          <h2 class="section-title" data-reveal data-reveal-delay="1">Questions, <span class="type-emphasis grad-text">answered</span></h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item" data-reveal>
+            <button class="faq-q" aria-expanded="false">How much does a project cost?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+            <div class="faq-a"><p>Pricing is project-based. Tell us what you need and we’ll provide a quote that covers the scope and milestones.</p></div>
+          </div>
+          <div class="faq-item" data-reveal data-reveal-delay="1">
+            <button class="faq-q" aria-expanded="false">How long does a project take?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+            <div class="faq-a"><p>Most websites ship in 3–6 weeks, web apps in 8–16 weeks and AI agents in 4–9 weeks. We work in weekly sprints so you see a working demo from week one.</p></div>
+          </div>
+          <div class="faq-item" data-reveal data-reveal-delay="2">
+            <button class="faq-q" aria-expanded="false">What do you need from me to start?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+            <div class="faq-a"><p>Just your goals and any existing materials — brand assets, content or references you love. Our discovery workshop turns that into a clear roadmap, so you don't need to be technical.</p></div>
+          </div>
+          <div class="faq-item" data-reveal data-reveal-delay="3">
+            <button class="faq-q" aria-expanded="false">Do you work with international clients?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+            <div class="faq-a"><p>Yes. We’re based in Karachi, Pakistan and work worldwide. We coordinate meetings across time zones and communicate by email, WhatsApp or scheduled calls.</p></div>
+          </div>
+          <div class="faq-item" data-reveal data-reveal-delay="4">
+            <button class="faq-q" aria-expanded="false">What happens if I need changes after launch?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+            <div class="faq-a"><p>Every launch includes a free revision window, and optional monthly maintenance plans cover updates, security and small iterations. You'll always have a direct line to the team.</p></div>
+          </div>
+          <div class="faq-item" data-reveal data-reveal-delay="5">
+            <button class="faq-q" aria-expanded="false">Can you take over a project that's already in progress?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+            <div class="faq-a"><p>Yes. We regularly rescue projects from stalled agencies. We start with a code and design audit, then give you an honest assessment before taking over.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-band" style="padding-top:0;">
+      <div class="container">
+        <div class="cta-inner" data-reveal="scale">
+          <h2>Prefer to chat first? <span class="type-emphasis grad-text">Try our AI agent.</span></h2>
+          <p>Click the floating chat button — Moldrivo AI can answer pricing questions, show our work and even collect your project brief.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand"><img src="Assets/moldrivo-logo.jpg" alt=""><span>Moldrivo<small>Software Agency</small></span></a>
+          <p>Building intelligent digital experiences — AI agents, websites, apps and premium design that help businesses grow.</p>
+          <address class="footer-contact"><span>Karachi, Pakistan · Working worldwide</span><a href="mailto:moldrivo123@gmail.com">moldrivo123@gmail.com</a><a href="tel:+923249230352">+923249230352</a></address>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-title">Company</h2>
+          <a href="about.html">About</a>
+          <a href="team.html">Team</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-title">Services</h2>
+          <a href="services.html">AI Agents</a>
+          <a href="services.html">Websites</a>
+          <a href="services.html">Mobile Apps</a>
+          <a href="services.html">UI / UX Design</a>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-title">Newsletter</h2>
+          <p class="footer-newsletter-copy">Product thinking, design trends and AI insights. Monthly, no spam.</p>
+          <form class="footer-newsletter" data-demo>
+            <label class="sr-only" for="newsletter-email">Email address</label>
+            <input id="newsletter-email" type="email" placeholder="you@company.com" required>
+            <button class="btn btn-primary btn-sm" type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Moldrivo. Crafted with precision.</p>
+        <div class="socials">
+          <a href="https://github.com/moldrivo" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.15c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg></a>
+          <a href="https://www.linkedin.com/company/moldrivo" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.5 8h4.9V24H.5zM8.2 8h4.7v2.2h.07c.66-1.2 2.27-2.47 4.67-2.47 5 0 5.9 3.3 5.9 7.6V24h-4.9v-7.5c0-1.8-.03-4.1-2.5-4.1-2.5 0-2.9 1.96-2.9 4V24H8.2z"/></svg></a>
+          <a href="mailto:moldrivo123@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg></a>
+          <a href="https://wa.me/923249230352" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 0 0-10.36 18L0 24l6.2-1.6A12 12 0 1 0 12 0zm6.6 17.3c-.28.8-1.6 1.5-2.6 1.65-.7.1-1.6.16-4.6-1-3.8-1.45-6.2-5.2-6.4-5.45-.2-.25-1.5-2-1.5-3.85s.95-2.72 1.28-3.1c.33-.37.72-.46.96-.46h.7c.22 0 .52-.08.8.62.3.7 1 2.4 1.08 2.57.09.18.15.4.03.63-.12.23-.18.37-.36.57-.18.2-.38.44-.54.59-.18.18-.37.38-.16.75.2.37.9 1.5 1.95 2.43 1.34 1.2 2.47 1.56 2.82 1.74.35.18.55.15.76-.09.2-.24.87-1 1.1-1.36.23-.35.46-.29.78-.18.32.12 2.04.96 2.39 1.14.35.18.58.26.67.4.08.14.08.8-.2 1.63z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/923249230352" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a9 9 0 0 1-13.3 7.9L3 21l1.6-4.7A9 9 0 1 1 21 11.5Z"/><path d="M9 8c0 3.8 3 6.8 6.8 6.8l1.2-1.5-2.7-1.3-1.2 1.1a7 7 0 0 1-2.4-2.4L12 9.5 10.7 7 9 8Z"/></svg></a>
+
+  <!-- Back to top -->
+  <button class="to-top" id="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+  </button>
+
+  <!-- ================= AI SALES AGENT WIDGET (original, unchanged) ================= -->
+  <div id="moldrivo-widget-container">
+    <div id="moldrivo-chat-window" class="hidden">
+      <div class="chat-header">
+        <div class="header-info">
+          <div class="avatar-container">
+            <div class="avatar-pulse"></div>
+            <img src="Assets/moldrivo-logo.jpg" alt="AI Avatar" class="avatar">
+          </div>
+          <div class="header-text">
+            <h3>Moldrivo AI</h3>
+            <span class="status"><span class="dot"></span> Online</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="theme-toggle" title="Toggle Theme">🌓</button>
+          <button id="clear-chat" title="Clear Chat">🗑️</button>
+          <button id="download-chat" title="Download Chat">📥</button>
+          <button id="minimize-chat" title="Minimize">🗕</button>
+          <button id="close-chat" title="Close">✕</button>
+        </div>
+      </div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <div id="chat-chips" class="chat-chips">
+        <button class="chip" data-msg="I need a Website">Website</button>
+        <button class="chip" data-msg="I want an AI Agent">AI Agent</button>
+        <button class="chip" data-msg="What is your Pricing?">Pricing</button>
+        <button class="chip" data-msg="Show Portfolio">Portfolio</button>
+        <button class="chip" data-msg="Let's Book a Meeting">Request a Consultation</button>
+      </div>
+      <div class="chat-input-container">
+        <textarea id="chat-input" aria-label="Message Moldrivo" placeholder="Type a message…" rows="1"></textarea>
+        <button id="send-btn" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </div>
+    <button id="moldrivo-fab" aria-label="Open Moldrivo chat" aria-controls="moldrivo-chat-window" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+    </button>
+  </div>
+
+  <script src="JS/config.js"></script>
+  <script src="JS/api.js"></script>
+  <script src="JS/main.js"></script>
+  <script src="JS/site.js"></script>
+</body>
+</html>
+
+
+
