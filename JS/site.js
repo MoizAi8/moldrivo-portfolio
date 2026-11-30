@@ -8,62 +8,75 @@
 
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const safe = (fn) => { try { fn(); } catch (e) { console.warn("site.js block skipped:", e.message); } };
   /* ------------------------------------------------------------
      1. THEME TOGGLE — click shows Dark/Light/System dropdown
      ------------------------------------------------------------ */
-  safe(() => {
+  {
     const html = document.documentElement;
     const themeBtn = document.getElementById("theme-toggle-site");
-    const themeDropdown = document.querySelector(".theme-dropdown");
+    const themeDropdown = document.getElementById("theme-options");
 
     const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const themeKey = "moldrivo_theme";
+    const validThemes = new Set(["dark", "light", "system"]);
     const resolveTheme = (value) => value === "system" ? (systemTheme.matches ? "dark" : "light") : value;
-    const savedTheme = localStorage.getItem("moldrivo_theme");
-    if (savedTheme) html.setAttribute("data-theme", resolveTheme(savedTheme));
+    let preference = html.dataset.theme;
+    try {
+      const savedTheme = localStorage.getItem(themeKey);
+      if (validThemes.has(savedTheme)) preference = savedTheme;
+    } catch {
+      // The theme still works if this browser blocks persistence.
+    }
 
-    const syncIcons = () => {
-      const isDark = html.getAttribute("data-theme") !== "light";
+    const renderTheme = () => {
+      html.dataset.theme = resolveTheme(preference);
+      const isDark = html.dataset.theme !== "light";
       document.querySelectorAll("[data-theme-icon]").forEach((i) => { i.style.display = isDark ? "" : "none"; });
       document.querySelectorAll("[data-theme-icon-light]").forEach((i) => { i.style.display = isDark ? "none" : ""; });
     };
-    syncIcons();
+    renderTheme();
 
-    const toggleDropdown = () => {
-      themeBtn.setAttribute("aria-expanded", String(themeDropdown.classList.toggle("open")));
-    };
-    const closeDropdown = () => {
-      themeDropdown.classList.remove("open");
-      themeBtn.setAttribute("aria-expanded", "false");
+    const setDropdown = (open) => {
+      themeDropdown?.classList.toggle("open", open);
+      themeBtn?.setAttribute("aria-expanded", String(open));
     };
     const applyTheme = (val) => {
-      html.setAttribute("data-theme", resolveTheme(val));
-      localStorage.setItem("moldrivo_theme", val);
-      syncIcons();
-      closeDropdown();
+      if (!validThemes.has(val)) return;
+      preference = val;
+      renderTheme();
+      setDropdown(false);
+      try {
+        localStorage.setItem(themeKey, preference);
+      } catch {
+        // Keep the current preference for this page.
+      }
     };
 
     if (themeBtn && themeDropdown) {
-      themeBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        toggleDropdown();
+      themeBtn.addEventListener("click", () => {
+        setDropdown(!themeDropdown.classList.contains("open"));
       });
       themeDropdown.querySelectorAll("[data-theme-val]").forEach((opt) => {
-        opt.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const val = opt.getAttribute("data-theme-val");
-          applyTheme(val);
+        opt.addEventListener("click", () => {
+          applyTheme(opt.dataset.themeVal);
+          themeBtn.focus({ preventScroll: true });
         });
+      });
+      document.addEventListener("click", ({ target }) => {
+        if (!themeBtn.contains(target) && !themeDropdown.contains(target)) setDropdown(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !themeDropdown.classList.contains("open")) return;
+        setDropdown(false);
+        themeBtn.focus({ preventScroll: true });
       });
     }
 
     systemTheme.addEventListener("change", () => {
-      if (localStorage.getItem("moldrivo_theme") === "system") applyTheme("system");
+      if (preference === "system") renderTheme();
     });
     document.addEventListener("moldrivo:theme", (event) => applyTheme(event.detail));
-    document.addEventListener("click", () => closeDropdown());
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDropdown(); });
-  });
+  }
 
   /* ------------------------------------------------------------
      2. PRELOADER — quick animated counter, then fade out
@@ -98,29 +111,32 @@
   const glow = document.getElementById("cursor-glow");
   const dot = document.getElementById("cursor-dot");
   if (glow && dot && window.matchMedia("(hover: hover)").matches && !prefersReduced) {
-    let gx = innerWidth / 2, gy = innerHeight / 2;
-    let dx = gx, dy = gy;
-    let targetX = gx, targetY = gy;
+    let targetX, targetY, glowX, glowY, dotX, dotY;
+    let cursorFrame = 0;
+    const ease = (position, target, rate) =>
+      Math.abs(target - position) < 0.25 ? target : position + (target - position) * rate;
+    const moveCursor = () => {
+      glowX = ease(glowX, targetX, 0.16);
+      glowY = ease(glowY, targetY, 0.16);
+      dotX = ease(dotX, targetX, 0.38);
+      dotY = ease(dotY, targetY, 0.38);
+      glow.style.transform = `translate(${glowX}px, ${glowY}px) translate(-50%, -50%)`;
+      dot.style.transform = `translate(${dotX}px, ${dotY}px) translate(-50%, -50%)`;
+      const settled = glowX === targetX && glowY === targetY && dotX === targetX && dotY === targetY;
+      cursorFrame = settled ? 0 : requestAnimationFrame(moveCursor);
+    };
 
-    window.addEventListener("mousemove", (e) => {
+    window.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
       targetX = e.clientX;
       targetY = e.clientY;
-    });
-
-    const loop = () => {
-      dx += (targetX - dx) * 0.16; // glow eases slower
-      dy += (targetY - dy) * 0.16;
-      gx += (targetX - gx) * 0.38; // dot faster
-      gy += (targetY - gy) * 0.38;
-      glow.style.transform = `translate(${dx - 240}px, ${dy - 240}px)`;
-      dot.style.transform = `translate(${gx - 4}px, ${gy - 4}px)`;
-      requestAnimationFrame(loop);
-    };
-    loop();
-
-    document.addEventListener("mouseover", (e) => {
+      glowX ??= targetX;
+      glowY ??= targetY;
+      dotX ??= targetX;
+      dotY ??= targetY;
       const interactive = e.target.closest("a, button, .chip, .project-card, .faq-q, .magnetic, input, textarea, select, [data-cursor]");
       dot.classList.toggle("hovering", !!interactive);
+      if (!cursorFrame) cursorFrame = requestAnimationFrame(moveCursor);
     });
   }
 

@@ -225,8 +225,9 @@ a:focus-visible, button:focus-visible, .chip:focus-visible, .filter-btn:focus-vi
 .btn-primary {
   background: var(--accent); color: var(--text-on-accent); box-shadow: 0 8px 25px rgb(var(--glow-rgb) / 0.13);
 }
+/* The sheen travels outside the button and must not intercept nearby controls. */
 .btn-primary::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.35) 50%, transparent 80%);
   transform: translateX(-100%); opacity: 0; transition: transform 0.6s var(--ease), opacity 0.6s var(--ease);
 }
@@ -288,19 +289,19 @@ a:focus-visible, button:focus-visible, .chip:focus-visible, .filter-btn:focus-vi
 [data-theme="light"] .cursor-glow { mix-blend-mode: multiply; background: radial-gradient(circle, rgb(var(--glow-rgb) / 0.05), transparent 65%); }
 .cursor-dot {
   position: fixed; top: 0; left: 0; width: 8px; height: 8px; border-radius: 50%;
-  background: var(--primary); pointer-events: none; z-index: 1;
+  background: var(--primary); pointer-events: none; z-index: 1450;
   transform: translate(-50%, -50%); transition: width 0.2s, height 0.2s, background 0.2s;
 }
 .cursor-dot.hovering { width: 44px; height: 44px; background: transparent; border: 1.5px solid var(--primary); }
-@media (hover: none), (pointer: coarse) { .cursor-glow, .cursor-dot { display: none; } }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-glow, .cursor-dot { display: none; } }
 
 /* Theme selector dropdown */
 .nav-actions #theme-toggle-site { margin-right: 8px; }
 .theme-dropdown { position: absolute; top: 100%; right: 0; z-index: 1300; min-width: 170px; display: flex; flex-direction: column; gap: 
   4px; padding: 6px; border-radius: var(--r-md); background: var(--bg-2); border: 1px solid var(--border); box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.18s var(--ease), visibility 0.18s, transform 0.18s var(--ease); backdrop-filter: var(--blur); pointer-events: none; }
 .theme-dropdown.open { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
-.theme-option { display: block; width: 100%; text-align: left; padding: 9px 12px; border-radius: var(--r-sm); font-size: var(--type-small); color: var(--text); background: transparent; border: 1px solid transparent; transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); cursor: pointer; }
-.theme-option:hover { background: var(--primary-soft); border-color: var(--primary); transform: translateX(4px); }
+.theme-option { display: block; width: 100%; text-align: left; padding: 9px 12px; border-radius: var(--r-sm); font-size: var(--type-small); color: var(--text); background: transparent; border: 1px solid transparent; transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); cursor: pointer; }
+.theme-option:hover { background: var(--primary-soft); border-color: var(--primary); }
 
 /* ------------------------------------------------------------
    6. NAVBAR
@@ -339,6 +340,7 @@ a:focus-visible, button:focus-visible, .chip:focus-visible, .filter-btn:focus-vi
   transition: border-color var(--t-fast), transform var(--t-fast), background var(--t-fast);
 }
 .icon-btn:hover { border-color: var(--primary); background: var(--primary-soft); transform: translateY(-2px); }
+#theme-toggle-site:hover { transform: none; }
 .icon-btn svg { width: 18px; height: 18px; }
 
 /* Mobile menu */
