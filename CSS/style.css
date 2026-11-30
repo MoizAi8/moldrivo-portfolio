@@ -402,9 +402,12 @@ a:focus-visible, button:focus-visible, .chip:focus-visible, .filter-btn:focus-vi
 .float-card .fc-value { font-family: var(--font-display); font-size: var(--type-body); font-weight: var(--weight-bold); line-height: var(--lead-label); margin-top: 4px; }
 .hero-runner { position: absolute; right: max(20%, 155px); bottom: -24px; width: min(74%, 350px); height: auto; overflow: visible; }
 .runner-joints { fill: var(--primary); }
-.runner-bones { fill: none; stroke: var(--text-3); stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; opacity: 0.78; }
+.runner-joints [data-head] { filter: drop-shadow(0 0 4px rgb(var(--glow-rgb) / 0.46)); }
+.runner-bones { fill: none; stroke: rgb(var(--glow-rgb)); stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; opacity: 0.78; }
 .runner-far { opacity: 0.76; }
-.runner-ground { fill: var(--primary); opacity: 0.09; }
+.runner-ground { fill: var(--primary); opacity: 0.14; }
+[data-theme="light"] .runner-bones { stroke: var(--primary); opacity: 0.92; }
+[data-theme="light"] .runner-joints [data-head] { filter: drop-shadow(0 0 4px rgb(var(--glow-rgb) / 0.20)); }
 @media (max-width: 1100px) {
   .hero-title { font-size: clamp(2.25rem, 5.5vw, 4.1rem); }
   .hero-visual { min-height: 610px; }
